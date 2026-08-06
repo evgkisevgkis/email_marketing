@@ -7,10 +7,4 @@ from users.forms import UserRegisterForm, UserProfileForm
 CustomUser = get_user_model()
 
 
-class CustomUserAdmin(UserAdmin):
-    add_form = UserRegisterForm
-    form = UserProfileForm
-    model = CustomUser
-    list_display = ('email', 'name', 'lastname', 'phone', 'is_active', 'is_staff')
-
-admin.site.register(CustomUser, CustomUserAdmin)
+admin.site.register(CustomUser)

@@ -1,0 +1,11 @@
+{% extends 'pages/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %} Account {% endblock %}
+{% block content %}
+            <h1>Сведения</h1>
+            <p class="lead">email: {{ object.email }}</p>
+            <p class="lead">Имя: {{ object.name }}</p>
+            <p class="lead">Фамилия: {{ object.lastname }}</p>
+            <p class="lead">Номер телефона: {{ object.phone }}</p>
+            <p class="lead"> <a href="{% url 'users:update' %}" class="btn btn-light rounded-pill px-3">Редактировать</a> </p>
+{% endblock %}

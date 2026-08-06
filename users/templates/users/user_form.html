@@ -1,0 +1,20 @@
+{% extends 'pages/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %} {% if user.is_authenticated %} Updating {% else %} Registration {% endif %} {% endblock %}
+{% block content %}
+            {% if user.is_authenticated %}
+            <h1>Обновление</h1>
+            {% else %}
+            <h1>Регистрация</h1>
+            {% endif %}
+            <form method="post" data-bs-theme="dark" class="p-4 bg-dark text-white">
+                {% csrf_token %}
+                {{ form|crispy }}
+                {% if user.is_authenticated %}
+                <p class="lead">Для изменения пароля или удаления профиля обратитесь к администратору!</p>
+                <button class="btn btn-light rounded-pill px-3" type="submit">Обновить</button>
+                {% else %}
+                <button class="btn btn-light rounded-pill px-3" type="submit">Зарегистрироваться</button>
+                {% endif %}
+            </form>
+{% endblock %}

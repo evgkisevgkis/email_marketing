@@ -21,6 +21,6 @@ class User(AbstractUser):
         if not self.code:
             self.is_active = False
             symbols = ascii_letters + digits
-            new_code = ''.join(choice(symbols))
+            new_code = ''.join(choice(symbols) for _ in range(10))
             self.code = new_code
         super().save(*args, **kwargs)

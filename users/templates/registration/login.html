@@ -1,0 +1,11 @@
+{% extends 'pages/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %} Login {% endblock %}
+{% block content %}
+            <h1>Вход</h1>
+            <form method="post" data-bs-theme="dark" class="p-4 bg-dark text-white">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <button class="btn btn-light rounded-pill px-3" type="submit">Войти</button>
+            </form>
+{% endblock %}
