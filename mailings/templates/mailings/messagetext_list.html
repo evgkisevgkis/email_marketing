@@ -1,0 +1,14 @@
+{% extends 'pages/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %} Messages {% endblock %}
+{% block content %}
+            <h1>Сообщения</h1>
+            {% if object_list %}
+            {% for object in object_list %}
+            <p class="lead"><a href="{% url 'mailings:messages-detail' pk=object.pk %}">Тема: {{ object.subject }}</a></p>
+            {% endfor %}
+            {% else %}
+            <h2>Увы, вы ещё пока не добавили сообщения!</h2>
+            {% endif %}
+            <p class="lead"> <a href="{% url 'mailings:mailings' %}" class="btn btn-info rounded-pill px-3">Список рассылок</a> </p>
+{% endblock %}

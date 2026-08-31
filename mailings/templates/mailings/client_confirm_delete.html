@@ -1,0 +1,12 @@
+{% extends 'pages/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %} Deleting {% endblock %}
+{% block content %}
+            <h1>Удаление</h1>
+    <form method="post">
+        {% csrf_token %}
+        <p class="lead"> Вы точно хотите удалить клиента "{{ object.name }} {{ object.lastname }}"?</p>
+        <button class="btn btn-danger rounded-pill px-3" type="submit">Удалить</button>
+        <a href="{% url 'mailings:clients-detail' pk=object.pk %}" class="btn btn-secondary rounded-pill px-3" type="">Вернуться</a>
+    </form>
+{% endblock %}

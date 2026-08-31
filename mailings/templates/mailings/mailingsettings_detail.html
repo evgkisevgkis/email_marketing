@@ -1,0 +1,19 @@
+{% extends 'pages/base.html' %}
+{% block title %} {{ object.name }} detail {% endblock %}
+{% block content %}
+            <h1>Сведения о рассылке</h1>
+            <p class="lead">Название: {{ object.name }}</p>
+            <p class="lead">Дата и время начала: {{ object.begin }}</p>
+            <p class="lead">Периодичность: {{ object.period }}</p>
+            <p class="lead">Текущий статус: {{ object.status }}</p>
+            <p class="lead">Сообщение: {{ object.message }}</p>
+            {% if object.clients.exists %}
+            <h2>Клиенты:</h2>
+            {% for client in object.clients.all %}
+            <p class="lead">{{ client.name }} - {{ client.email }} - {{ client.comment }}</p>
+            {% endfor %}
+            {% endif %}
+            <p class="lead"> <a href="{% url 'mailings:mailings-update' pk=object.pk %}" class="btn btn-light rounded-pill px-3">Редактировать</a> </p>
+            <p class="lead"> <a href="{% url 'mailings:mailings-delete' pk=object.pk %}" class="btn btn-danger rounded-pill px-3">Удалить</a> </p>
+            <p class="lead"> <a href="{% url 'mailings:mailings' %}" class="btn btn-info rounded-pill px-3">Ваши рассылки</a> </p>
+{% endblock %}

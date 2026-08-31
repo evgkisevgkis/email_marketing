@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'pages.apps.PagesConfig',
     'crispy_forms',
     'crispy_bootstrap5',
+    'mailings.apps.MailingsConfig',
 ]
 
 MIDDLEWARE = [
@@ -132,6 +133,7 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 
 # Custom
 
+LOGIN_URL = '/users/login/'
 AUTH_USER_MODEL = 'users.User'
 LOGIN_REDIRECT_URL = 'pages:home'
 LOGOUT_REDIRECT_URL = 'pages:home'

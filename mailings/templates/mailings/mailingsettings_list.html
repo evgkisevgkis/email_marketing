@@ -1,0 +1,17 @@
+{% extends 'pages/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %} Mailings {% endblock %}
+{% block content %}
+            <h1>Рассылки</h1>
+            {% if object_list %}
+            {% for object in object_list %}
+            <p class="lead"><a href="{% url 'mailings:mailings-detail' pk=object.pk %}">Название: {{ object.name }}</a></p>
+            {% endfor %}
+            {% endif %}
+            <p class="lead"> <a href="{% url 'mailings:mailings-create' %}" class="btn btn-light rounded-pill px-3">Создать рассылку</a> </p>
+            <p class="lead"> <a href="{% url 'mailings:tries' %}" class="btn btn-success rounded-pill px-3">Статистика по рассылкам</a> </p>
+            <p class="lead"> <a href="{% url 'mailings:clients-create' %}" class="btn btn-light rounded-pill px-3">Добавить клиента</a> </p>
+            <p class="lead"> <a href="{% url 'mailings:clients' %}" class="btn btn-info rounded-pill px-3">Ваши клиенты</a> </p>
+            <p class="lead"> <a href="{% url 'mailings:messages-create' %}" class="btn btn-light rounded-pill px-3">Создать текст письма</a> </p>
+            <p class="lead"> <a href="{% url 'mailings:messages' %}" class="btn btn-info rounded-pill px-3">Ваши письма</a> </p>
+{% endblock %}

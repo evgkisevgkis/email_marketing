@@ -1,0 +1,14 @@
+{% extends 'pages/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %} Clients {% endblock %}
+{% block content %}
+            <h1>Клиенты</h1>
+            {% if object_list %}
+            {% for object in object_list %}
+            <p class="lead"><a href="{% url 'mailings:clients-detail' pk=object.pk %}">Имя: {{ object.name }} Фамилия: {{ object.lastname }}</a></p>
+            {% endfor %}
+            {% else %}
+            <h2>Увы, вы ещё пока не добавили клиентов!</h2>
+            {% endif %}
+            <p class="lead"> <a href="{% url 'mailings:mailings' %}" class="btn btn-info rounded-pill px-3">Список рассылок</a> </p>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'pages/base.html' %}
+{% block title %} {{ object.name }} detail {% endblock %}
+{% block content %}
+            <h1>Сведения о клиенте</h1>
+            <p class="lead">Имя: {{ object.name }}</p>
+            <p class="lead">Фамилия: {{ object.lastname }}</p>
+            <p class="lead">Емейл: {{ object.email }}</p>
+            <p class="lead">Комментарий: {{ object.comment }}</p>
+            <p class="lead"> <a href="{% url 'mailings:clients-update' pk=object.pk %}" class="btn btn-light rounded-pill px-3">Редактировать</a> </p>
+            <p class="lead"> <a href="{% url 'mailings:clients-delete' pk=object.pk %}" class="btn btn-danger rounded-pill px-3">Удалить</a> </p>
+            <p class="lead"> <a href="{% url 'mailings:clients' %}" class="btn btn-info rounded-pill px-3">Ваши клиенты</a> </p>
+{% endblock %}
